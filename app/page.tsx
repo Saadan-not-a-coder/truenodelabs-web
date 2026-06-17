@@ -1,7 +1,11 @@
-import React from 'react';
-import { Shield, Terminal, Zap, Lock, ChevronRight, Server, Code, Crosshair, FileText, Activity } from 'lucide-react';
+'use client';
+
+import React, { useState } from 'react';
+import { Shield, Terminal, Zap, Lock, ChevronRight, Server, Code, Crosshair, FileText, Activity, X, AlertTriangle, CheckCircle, Bug } from 'lucide-react';
 
 export default function Home() {
+  const [isReportOpen, setIsReportOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#020617] text-slate-300 font-sans selection:bg-cyan-500/30 overflow-x-hidden relative">
       
@@ -98,10 +102,13 @@ export default function Home() {
                 <span>Request a Scoping Call</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
-              <a href="#report" className="group w-full sm:w-auto bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-white px-8 py-4 rounded-lg font-medium transition-all duration-300 hover:-translate-y-1 flex items-center justify-center space-x-2 backdrop-blur-sm">
+              <button 
+                onClick={() => setIsReportOpen(true)}
+                className="group w-full sm:w-auto bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-white px-8 py-4 rounded-lg font-medium transition-all duration-300 hover:-translate-y-1 flex items-center justify-center space-x-2 backdrop-blur-sm cursor-pointer"
+              >
                 <FileText className="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" />
                 <span>View Sample Report</span>
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -220,7 +227,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Fixed Footer with Clean Links */}
+        {/* Fixed Footer */}
         <footer className="border-t border-white/10 bg-[#020617] py-16 relative z-10">
           <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
             <div className="flex items-center space-x-3 mb-6 md:mb-0">
@@ -238,6 +245,162 @@ export default function Home() {
           </div>
         </footer>
       </main>
+
+      {/* SAMPLE REPORT MODAL */}
+      {isReportOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 animate-reveal">
+          {/* Overlay */}
+          <div 
+            className="absolute inset-0 bg-[#020617]/80 backdrop-blur-md" 
+            onClick={() => setIsReportOpen(false)}
+          ></div>
+          
+          {/* Modal Content (The Fake Document) */}
+          <div className="relative w-full max-w-5xl max-h-[90vh] bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            
+            {/* Modal Header Bar */}
+            <div className="flex items-center justify-between p-4 border-b border-slate-200 bg-slate-50 text-slate-800">
+              <div className="flex items-center space-x-3">
+                <FileText className="w-5 h-5 text-blue-600" />
+                <span className="font-semibold">Sample_Pentest_Report_Redacted.pdf</span>
+                <span className="bg-slate-200 text-slate-600 text-xs px-2 py-1 rounded font-mono">1.2 MB</span>
+              </div>
+              <button 
+                onClick={() => setIsReportOpen(false)}
+                className="p-2 hover:bg-slate-200 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-slate-500" />
+              </button>
+            </div>
+            
+            {/* Scrollable Document Area */}
+            <div className="overflow-y-auto p-8 sm:p-12 text-slate-900 font-sans bg-white relative">
+              {/* Document Header */}
+              <div className="border-b-4 border-slate-900 pb-8 mb-12 flex justify-between items-end">
+                <div>
+                  <h1 className="text-4xl font-black text-slate-900 tracking-tight mb-2 uppercase">Security Assessment</h1>
+                  <p className="text-xl text-slate-500 font-light">Web Application & API Penetration Test</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-xl flex items-center justify-end space-x-2">
+                    <Terminal className="w-5 h-5 text-blue-600" />
+                    <span>TrueNode Labs</span>
+                  </div>
+                  <p className="text-sm text-slate-500 mt-1">CONFIDENTIAL / REDACTED</p>
+                  <p className="text-sm text-slate-500">Date: {new Date().toLocaleDateString()}</p>
+                </div>
+              </div>
+
+              {/* Executive Summary */}
+              <div className="mb-12">
+                <h2 className="text-2xl font-bold mb-4 text-slate-800 border-b border-slate-200 pb-2">1. Executive Summary</h2>
+                <p className="text-slate-600 leading-relaxed mb-4">
+                  TrueNode Labs was engaged by [REDACTED] SaaS to perform a comprehensive, grey-box penetration test of their primary web application and REST API. The objective was to identify security vulnerabilities that could compromise customer data, bypass tenant isolation, or result in unauthorized remote code execution.
+                </p>
+                <p className="text-slate-600 leading-relaxed">
+                  During the engagement, TrueNode engineers successfully identified a <span className="font-bold text-red-600">Critical Business Logic Flaw (BOLA/IDOR)</span> within the GraphQL endpoint that allowed a low-privileged user to query and mutate data belonging to other organizational tenants. 
+                </p>
+              </div>
+
+              {/* Findings Summary Table */}
+              <div className="mb-12">
+                <h2 className="text-2xl font-bold mb-4 text-slate-800 border-b border-slate-200 pb-2">2. Findings Summary</h2>
+                <div className="border border-slate-200 rounded-lg overflow-hidden">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-50 border-b border-slate-200">
+                      <tr>
+                        <th className="p-4 font-semibold text-slate-800">Vulnerability</th>
+                        <th className="p-4 font-semibold text-slate-800">Category</th>
+                        <th className="p-4 font-semibold text-slate-800">Severity</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      <tr className="bg-red-50/50">
+                        <td className="p-4 font-medium text-slate-900">Tenant Isolation Bypass via IDOR</td>
+                        <td className="p-4 text-slate-600">Broken Object Level Authorization</td>
+                        <td className="p-4"><span className="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Critical (9.1)</span></td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium text-slate-900">Stored XSS in Reporting Module</td>
+                        <td className="p-4 text-slate-600">Cross-Site Scripting</td>
+                        <td className="p-4"><span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold uppercase">High (7.4)</span></td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium text-slate-900">JWT Signing Key Exposure in JS Source</td>
+                        <td className="p-4 text-slate-600">Sensitive Data Exposure</td>
+                        <td className="p-4"><span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold uppercase">High (7.2)</span></td>
+                      </tr>
+                      <tr>
+                        <td className="p-4 font-medium text-slate-900">Missing Rate Limiting on 2FA Endpoint</td>
+                        <td className="p-4 text-slate-600">Authentication Bypass</td>
+                        <td className="p-4"><span className="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Medium (5.3)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Detailed Finding Example */}
+              <div className="mb-12">
+                <h2 className="text-2xl font-bold mb-4 text-slate-800 border-b border-slate-200 pb-2">3. Detailed Technical Findings</h2>
+                
+                <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-bold text-slate-900 flex items-center">
+                      <AlertTriangle className="w-5 h-5 text-red-600 mr-2" />
+                      TRN-01: Tenant Isolation Bypass via IDOR
+                    </h3>
+                    <span className="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Critical</span>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-slate-800 text-sm uppercase tracking-wider mb-1">Description</h4>
+                      <p className="text-slate-600 text-sm">The API endpoint <code>/api/v2/organizations/[org_id]/invoices</code> does not validate if the currently authenticated user's JWT belongs to the <code>[org_id]</code> parameter supplied in the URL. By modifying this UUID, an attacker can read and modify invoices belonging to any tenant on the platform.</p>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-semibold text-slate-800 text-sm uppercase tracking-wider mb-2">Proof of Concept</h4>
+                      <div className="bg-slate-900 rounded-lg p-4 font-mono text-xs overflow-x-auto text-slate-300">
+                        <div className="text-slate-500 mb-2"># 1. Intercepting the legitimate request for our own tenant (Tenant A)</div>
+                        <div className="text-green-400 mb-4">GET /api/v2/organizations/<span className="text-yellow-400">f47ac10b-58cc-4372</span>/invoices HTTP/1.1<br/>Authorization: Bearer eyJhbGci...</div>
+                        
+                        <div className="text-slate-500 mb-2"># 2. Modifying the request to target a victim tenant (Tenant B)</div>
+                        <div className="text-red-400 mb-4">GET /api/v2/organizations/<span className="text-yellow-400">a98df21c-44bb-9182</span>/invoices HTTP/1.1<br/>Authorization: Bearer eyJhbGci...</div>
+                        
+                        <div className="text-slate-500 mb-2"># 3. Server responds with 200 OK and leaks victim data</div>
+                        <div className="text-blue-300">HTTP/1.1 200 OK<br/>Content-Type: application/json<br/><br/>{"{"}"invoices": [{"{"}"id": "INV-992", "amount": "$45,000", "client": "Enterprise Corp"{"}"}]{"}"}</div>
+                      </div>
+                    </div>
+
+                    <div className="bg-blue-50 border border-blue-100 rounded-lg p-4 mt-6">
+                      <h4 className="font-bold text-blue-900 flex items-center mb-2">
+                        <CheckCircle className="w-4 h-4 mr-2" /> Actionable Remediation
+                      </h4>
+                      <p className="text-blue-800 text-sm mb-3">Do not rely on client-provided IDs for authorization. The <code>org_id</code> should be extracted securely from the validated JWT payload on the backend, overriding any user-supplied parameters.</p>
+                      <div className="bg-blue-900 text-blue-100 p-3 rounded font-mono text-xs">
+                        // Vulnerable Implementation (Node/Express)<br/>
+                        const invoices = await db.invoices.find({"{"} orgId: req.params.org_id {"}"});<br/><br/>
+                        // Secure Implementation<br/>
+                        const userOrgId = req.user.verifiedToken.orgId; // Extracted from JWT<br/>
+                        const invoices = await db.invoices.find({"{"} orgId: userOrgId {"}"});
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Report Footer */}
+              <div className="mt-16 pt-8 border-t border-slate-200 text-center">
+                <Terminal className="w-6 h-6 text-slate-300 mx-auto mb-4" />
+                <p className="text-slate-400 text-sm">End of Executive Preview. The full 42-page technical report is provided directly to the client via a secure channel.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
