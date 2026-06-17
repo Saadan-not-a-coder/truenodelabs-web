@@ -1,6 +1,5 @@
 import React from 'react';
 import { Shield, Terminal, Zap, Lock, ChevronRight, Server, Code, Crosshair, FileText, Activity } from 'lucide-react';
-import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -61,12 +60,12 @@ export default function Home() {
       {/* Navigation */}
       <nav className="border-b border-white/5 bg-[#020617]/50 backdrop-blur-xl sticky top-0 z-50 animate-reveal">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group cursor-pointer">
+          <a href="/" className="flex items-center space-x-3 group cursor-pointer">
             <div className="w-8 h-8 rounded bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center border border-white/20 shadow-[0_0_15px_rgba(6,182,212,0.4)] group-hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all duration-300">
               <Terminal className="w-4 h-4 text-white" />
             </div>
             <span className="font-display font-bold text-lg tracking-tight text-white group-hover:text-cyan-400 transition-colors duration-300">TrueNode Labs</span>
-          </Link>
+          </a>
           <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
             <a href="#methodology" className="hover:text-white transition-colors duration-200">Methodology</a>
             <a href="#capabilities" className="hover:text-white transition-colors duration-200">Capabilities</a>
@@ -120,7 +119,7 @@ export default function Home() {
         </div>
 
         {/* Bento Grid Features */}
-        <section id="methodology" className="max-w-7xl mx-auto px-6 py-32">
+        <section id="methodology" className="max-w-7xl mx-auto px-6 py-24">
           <div className="mb-16 animate-reveal delay-200">
             <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">The TrueNode Standard</h2>
             <p className="text-slate-400 text-lg max-w-2xl leading-relaxed">We do not pass off PDF scanner outputs as penetration tests. Every engagement is a surgical strike on your application's logic.</p>
@@ -187,6 +186,40 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Capabilities Section */}
+        <section id="capabilities" className="max-w-7xl mx-auto px-6 py-24 border-t border-white/5">
+          <div className="mb-16 animate-reveal delay-200">
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">Core Capabilities</h2>
+            <p className="text-slate-400 text-lg max-w-2xl leading-relaxed">We specialize in securing the modern tech stack, from monolithic web applications to sprawling cloud environments.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="animate-reveal delay-300 p-8 rounded-3xl bg-slate-900/40 border border-white/5 hover:border-cyan-500/40 transition-all duration-500 group backdrop-blur-md">
+              <Terminal className="w-8 h-8 text-cyan-400 mb-6 group-hover:scale-110 transition-transform duration-500" />
+              <h4 className="text-xl font-bold text-white mb-3 font-display">Web & API Penetration Testing</h4>
+              <p className="text-slate-400 leading-relaxed text-sm">Deep-dive manual testing of REST/GraphQL APIs, single-page applications, and complex microservice architectures to uncover authentication bypasses and injection flaws.</p>
+            </div>
+            
+            <div className="animate-reveal delay-400 p-8 rounded-3xl bg-slate-900/40 border border-white/5 hover:border-blue-500/40 transition-all duration-500 group backdrop-blur-md">
+              <Lock className="w-8 h-8 text-blue-400 mb-6 group-hover:scale-110 transition-transform duration-500" />
+              <h4 className="text-xl font-bold text-white mb-3 font-display">SOC2 & Compliance Readiness</h4>
+              <p className="text-slate-400 leading-relaxed text-sm">Actionable, auditor-approved penetration test reports that satisfy SOC2, HIPAA, and ISO 27001 requirements so you can close enterprise deals without friction.</p>
+            </div>
+            
+            <div className="animate-reveal delay-300 p-8 rounded-3xl bg-slate-900/40 border border-white/5 hover:border-cyan-500/40 transition-all duration-500 group backdrop-blur-md">
+              <Server className="w-8 h-8 text-cyan-400 mb-6 group-hover:scale-110 transition-transform duration-500" />
+              <h4 className="text-xl font-bold text-white mb-3 font-display">Cloud Infrastructure Audits</h4>
+              <p className="text-slate-400 leading-relaxed text-sm">Comprehensive reviews of AWS, GCP, and Azure environments. We identify misconfigured IAM roles, exposed storage buckets, and weak tenant isolation boundaries.</p>
+            </div>
+            
+            <div className="animate-reveal delay-400 p-8 rounded-3xl bg-slate-900/40 border border-white/5 hover:border-blue-500/40 transition-all duration-500 group backdrop-blur-md">
+              <Shield className="w-8 h-8 text-blue-400 mb-6 group-hover:scale-110 transition-transform duration-500" />
+              <h4 className="text-xl font-bold text-white mb-3 font-display">Continuous Security (PTaaS)</h4>
+              <p className="text-slate-400 leading-relaxed text-sm">Hackers don't sleep after an annual pentest. We provide ongoing, monthly vulnerability scanning combined with manual validation to secure your CI/CD pipeline.</p>
+            </div>
+          </div>
+        </section>
+
         {/* Fixed Footer with Clean Links */}
         <footer className="border-t border-white/10 bg-[#020617] py-16 relative z-10">
           <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
@@ -197,10 +230,9 @@ export default function Home() {
               <span className="font-medium">© {new Date().getFullYear()} TrueNode Labs. High-Assurance Security.</span>
             </div>
             
-            {/* Using Next.js <Link> tags to ensure perfect routing */}
             <div className="flex space-x-8 font-medium">
-              <Link href="/privacy" className="hover:text-white transition-colors duration-300">Privacy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors duration-300">Terms</Link>
+              <a href="/privacy" className="hover:text-white transition-colors duration-300">Privacy</a>
+              <a href="/terms" className="hover:text-white transition-colors duration-300">Terms</a>
               <a href="mailto:saadan@truenodelabs.com" className="text-cyan-500 hover:text-cyan-400 transition-colors duration-300">saadan@truenodelabs.com</a>
             </div>
           </div>
