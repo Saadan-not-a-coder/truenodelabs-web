@@ -186,6 +186,8 @@ export default function Home() {
               <span className="font-medium">© {new Date().getFullYear()} TrueNode Labs. High-Assurance Security.</span>
             </div>
             <div className="flex space-x-8 font-medium">
+              <a href="/privacy" className="hover:text-white transition-colors duration-300">Privacy</a>
+              <a href="/terms" className="hover:text-white transition-colors duration-300">Terms</a>
               <a href="#" className="hover:text-white transition-colors duration-300">Privacy</a>
               <a href="#" className="hover:text-white transition-colors duration-300">Terms</a>
               <a href="mailto:saadan@truenodelabs.com" className="text-blue-500 hover:text-blue-400 transition-colors duration-300">saadan@truenodelabs.com</a>
