@@ -1,10 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Shield, Terminal, Zap, Lock, ChevronRight, Server, Code, Crosshair, FileText, Activity, X, AlertTriangle, CheckCircle, Bug } from 'lucide-react';
 
 export default function Home() {
   const [isReportOpen, setIsReportOpen] = useState(false);
+  useEffect(() => {
+    // Check if we are on the client side
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('openReport') === 'true') {
+        setIsReportOpen(true);
+      }
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#020617] text-slate-300 font-sans selection:bg-cyan-500/30 overflow-x-hidden relative">
